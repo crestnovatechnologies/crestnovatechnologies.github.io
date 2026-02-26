@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CrestNova Technologies</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif;scroll-behavior:smooth;}
+body{background:linear-gradient(135deg,#070707,#111,#1b1b1b);color:white;overflow-x:hidden;}
+a{text-decoration:none;color:white;}
+header{text-align:center;padding:80px 20px;position:sticky;top:0;background:rgba(0,0,0,0.7);z-index:100;}
+header h1{font-size:clamp(42px,7vw,85px);font-weight:900;background:linear-gradient(45deg,#ffd700,#fff0a0,#ffb300);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,215,0,0.25);border-radius:18px;padding:25px;margin:20px;backdrop-filter:blur(15px);box-shadow:0 0 25px rgba(255,215,0,0.15);}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));padding:10px;gap:15px;}
+.service{cursor:pointer;text-align:center;font-weight:600;font-size:18px;padding:20px;border-radius:15px;background:rgba(255,215,0,0.05);transition:all 0.3s;position:relative;overflow:hidden;}
+.service:hover{background:rgba(255,215,0,0.1);box-shadow:0 0 20px gold;}
+.btn{display:inline-block;padding:12px 25px;margin:8px;border-radius:10px;background:linear-gradient(45deg,#ffd700,#ffb300);color:black;font-weight:600;transition:all 0.3s;cursor:pointer;}
+.btn:hover{transform:scale(1.05);box-shadow:0 0 15px gold;}
+input,textarea{width:100%;padding:12px;margin:10px 0;border-radius:10px;border:none;background:#1b1b1b;color:white;transition:all 0.3s;}
+input:focus,textarea:focus{outline:none;box-shadow:0 0 10px gold;}
+.stars span{font-size:28px;cursor:pointer;color:gold;transition:0.2s;}
+.stars span:hover{transform:scale(1.2);}
+.social{display:flex;flex-wrap:wrap;justify-content:center;padding:20px;gap:10px;}
+.social a{display:flex;align-items:center;justify-content:center;text-decoration:none;color:black;background:linear-gradient(45deg,#ffd700,#ffb300);padding:10px 20px;border-radius:12px;font-weight:600;transition:all 0.3s;}
+.social a i{margin-right:8px;}
+.social a:hover{transform:scale(1.05);box-shadow:0 0 15px gold;}
+.floating-whatsapp{position:fixed;border-radius:15px;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:16px;color:white;box-shadow:0 0 25px #25D366;z-index:1000;cursor:pointer;text-align:center;font-weight:700;padding:12px 15px;transition:all 0.3s;}
+.floating-whatsapp:hover{transform:scale(1.05);}
+.floating-whatsapp.support{bottom:20px;right:20px;}
+.floating-whatsapp.business{bottom:100px;right:20px;}
+</style>
+</head>
+<body>
+
+<header><h1>CrestNova Technologies</h1></header>
+
+<!-- Search Services -->
+<section class="card">
+<h2>Search Services</h2>
+<input type="text" id="serviceSearch" placeholder="Search any service..." onkeyup="searchServices()">
+</section>
+
+<!-- Services -->
+<section class="services" id="services"></section>
+
+<!-- Request Form -->
+<section class="card">
+<h2>Request a Service / Project</h2>
+<input type="text" id="orderName" placeholder="Your Name">
+<input type="text" id="orderEmail" placeholder="Your Email">
+<textarea id="orderProject" placeholder="Describe your project"></textarea>
+<button class="btn" onclick="sendOrder()">Send to WhatsApp</button>
+</section>
+
+<!-- Portfolio -->
+<section class="card">
+<h2>Portfolio</h2>
+<div class="card">Mobile App Project</div>
+<div class="card">Business Website</div>
+<div class="card">Automation System</div>
+<div class="card">E-commerce Store</div>
+</section>
+
+<!-- Testimonials -->
+<section class="card">
+<h2>Testimonials</h2>
+<div class="card">“Excellent work! Highly recommended.” - Yao Kouadio</div>
+<div class="card">“Professional & timely delivery.” - Emily Johnson</div>
+<div class="card">“Premium service with great support.” - Camille Dupont</div>
+</section>
+
+<!-- Feedback -->
+<section class="card">
+<h2>Feedback</h2>
+<p>Select Rating:</p>
+<div class="stars" id="stars">
+<span onclick="rate(1)">☆</span>
+<span onclick="rate(2)">☆</span>
+<span onclick="rate(3)">☆</span>
+<span onclick="rate(4)">☆</span>
+<span onclick="rate(5)">☆</span>
+</div>
+<p id="ratingText"></p>
+
+<input type="text" id="feedbackName" placeholder="Your Name">
+<textarea id="feedbackText" placeholder="Write feedback"></textarea>
+
+<button class="btn" onclick="submitFeedback()">Submit Feedback</button>
+<div id="feedbackList"></div>
+</section>
+
+<!-- Social Media -->
+<section class="card">
+<h2>Contact / Social Media</h2>
+<div class="social">
+<a href="https://wa.me/2250700035593" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp Support</a>
+<a href="https://wa.me/2250700055067" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp Business</a>
+<a href="mailto:crestnovatechnologies@gmail.com"><i class="fas fa-envelope"></i> Email</a>
+<a href="https://t.me/CrestNova_Technologies" target="_blank"><i class="fab fa-telegram"></i> Telegram</a>
+<a href="https://youtube.com/@CrestNovaTechnologies" target="_blank"><i class="fab fa-youtube"></i> YouTube</a>
+</div>
+</section>
+
+<a class="floating-whatsapp support" href="https://wa.me/2250700035593" target="_blank">
+<i class="fab fa-whatsapp" style="margin-right:8px;"></i> Support
+</a>
+
+<a class="floating-whatsapp business" href="https://wa.me/2250700055067" target="_blank">
+<i class="fab fa-whatsapp" style="margin-right:8px;"></i> Business
+</a>
+
+<script>
+const servicesList=[
+"📱 App Designing","🌐 Website Designing","🤖 Bot Making","💻 Software Development","🎨 Logo Designing",
+"🔲 QR Logo Designing","🎬 Video Editing","🖼 Thumbnail Making","✨ Animated Logos","📄 XML Logos",
+"📊 Digital Marketing","📢 Social Media Management","🛒 E-commerce Setup","💳 Payment Gateway Integration",
+"☁ Cloud Deployment","🔐 Cyber Security Setup","🧠 AI Integration","📈 SEO Optimization","📝 Content Writing",
+"📧 Email Automation","📦 Hosting Setup","🖥 Admin Panel Development","📲 Android App Development","🍎 iOS App Development",
+"🎮 Game Development","📍 Google Map Integration","📡 API Development","⚙ Custom Automation Tools",
+"📊 Data Analytics Setup","🛠 Website Maintenance","🎯 Branding Solutions","🎥 Promo Video Creation",
+"🧾 Invoice System Setup","📚 Learning Management System","🧩 Custom UI/UX Design"
+];
+
+const servicesContainer=document.getElementById("services");
+
+servicesList.forEach((s)=>{
+let div=document.createElement("div");
+div.className="card service";
+div.innerText=s;
+div.onclick=()=>openService(s);
+servicesContainer.appendChild(div);
+});
+
+function searchServices(){
+let input=document.getElementById("serviceSearch").value.toLowerCase();
+let cards=document.querySelectorAll(".service");
+cards.forEach(card=>{
+let text=card.innerText.toLowerCase();
+card.style.display=text.includes(input)?"block":"none";
+});
+}
+
+function openService(service){
+let msg=encodeURIComponent(`Hello, I want this service: ${service}`);
+window.open(`https://wa.me/2250700035593?text=${msg}`,"_blank");
+}
+
+function sendOrder(){
+let name=document.getElementById("orderName").value||"No name";
+let email=document.getElementById("orderEmail").value||"No email";
+let project=document.getElementById("orderProject").value||"No description";
+let msg=encodeURIComponent(`New Project Request:\nName: ${name}\nEmail: ${email}\nProject: ${project}`);
+window.open(`https://wa.me/2250700035593?text=${msg}`,"_blank");
+}
+
+let rating=0;
+
+function rate(n){
+rating=n;
+let stars=document.querySelectorAll("#stars span");
+stars.forEach((s,i)=>s.innerText=i<n?"★":"☆");
+let txt=["Very Bad","Bad","Ok-Ok","Good","Excellent"];
+document.getElementById("ratingText").innerText=txt[n-1];
+}
+
+function submitFeedback(){
+let name=document.getElementById("feedbackName").value||"Anonymous";
+let fb=document.getElementById("feedbackText").value||"No feedback";
+
+let feedbacks=JSON.parse(localStorage.getItem("feedbacks")||"[]");
+feedbacks.push({name:name,rating:rating,feedback:fb});
+
+localStorage.setItem("feedbacks",JSON.stringify(feedbacks));
+
+document.getElementById("feedbackText").value="";
+document.getElementById("feedbackName").value="";
+
+loadFeedback();
+}
+
+function loadFeedback(){
+let feedbacks=JSON.parse(localStorage.getItem("feedbacks")||"[]");
+let html="";
+feedbacks.forEach(f=>{
+html+=`<p><b>${f.name}</b> - ${"★".repeat(f.rating)}${"☆".repeat(5-f.rating)} - ${f.feedback}</p>`;
+});
+document.getElementById("feedbackList").innerHTML=html;
+}
+
+loadFeedback();
+</script>
+
+</body>
+</html>
